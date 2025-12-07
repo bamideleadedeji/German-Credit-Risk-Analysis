@@ -1,0 +1,47 @@
+---
+title: "German Credit Risk Analysis - Portfolio Project"
+author: "Bamidele Adedeji"
+date: "`r format(Sys.Date(), "%B %d, %Y")`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: united
+    code_folding: show
+---
+
+# Executive Summary
+
+**Business Problem:** Analyze credit applicant data to identify risk factors and improve decision-making.
+
+## 1. Setup
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.path = "outputs/plots/",
+  cache = FALSE
+)
+
+library(tidyverse)
+library(ggplot2)
+library(knitr)
+
+cat("Analysis environment ready!\n")
+
+# Load the prepared dataset
+credit_data <- read.csv("data/german_credit.csv")
+
+cat("## Dataset Overview\n")
+cat("Rows:", nrow(credit_data), "\n")
+cat("Columns:", ncol(credit_data), "\n\n")
+
+cat("## Target Variable Distribution\n")
+risk_table <- table(credit_data$credit_risk)
+names(risk_table) <- c("Bad Credit", "Good Credit")
+print(risk_table)
+cat("\nProportions:\n")
+print(prop.table(risk_table))
+```

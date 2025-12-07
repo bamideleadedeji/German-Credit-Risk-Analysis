@@ -1,0 +1,95 @@
+# Load the prepared dataset
+credit_data <- read.csv("data/german_credit.csv")
+
+# Quick overview
+cat("## Dataset Overview\n")
+cat("Rows:", nrow(credit_data), "\n")
+cat("Columns:", ncol(credit_data), "\n\n")
+
+cat("## Target Variable Distribution\n")
+risk_table <- table(credit_data$credit_risk)
+names(risk_table) <- c("Bad Credit", "Good Credit")
+print(risk_table)
+cat("\nProportions:\n")
+print(prop.table(risk_table))
+
+
+## 5. Key Findings Summary
+
+### 5.1 Dataset Overview
+- **1000 applicants** with 22 variables
+- **70% good credit** (700 applicants)
+- **30% bad credit** (300 applicants)
+
+### 5.2 Critical Risk Factors
+1. **Checking Account Status**: Applicants with no checking account have highest default risk
+2. **Savings Level**: Lower savings correlate with higher risk
+3. **Credit History**: Critical history shows highest default rates
+4. **Loan Amount**: Bad risks request larger loans on average (3938 DM vs 2982 DM)
+
+### 5.3 Business Recommendations
+1. **Enhanced Screening** for applicants with no checking account
+2. **Risk-based Pricing** based on savings level and credit history
+3. **Amount Limits** for high-risk categories
+4. **Automated Scoring** using identified key factors
+
+### 5.4 Visual Summary
+
+```{r summary-plots, echo=FALSE}
+library(knitr)
+
+plot_files <- c(
+  "outputs/plots/01_credit_risk.png",
+  "outputs/plots/02_credit_amount.png",
+  "outputs/plots/04_checking_status.png"
+)
+
+existing <- plot_files[file.exists(plot_files)]
+knitr::include_graphics(existing)
+
+
+
+## **Step 4: Create a Simple README for Your Portfolio**
+
+```r
+# Create portfolio README
+portfolio_readme <- '# German Credit Risk Analysis - Portfolio Project
+
+## Overview
+Complete analysis of German credit data to identify risk factors and provide business recommendations.
+
+## Key Insights
+1. **70/30 Split**: 70% good credit vs 30% bad credit
+2. **Top Risk Factors**: Checking account status, savings level, credit history
+3. **Loan Patterns**: Bad risks request 32% larger loans on average
+4. **Demographics**: Average applicant age is 35.5 years
+
+## Visualizations
+![Credit Risk Distribution](outputs/plots/01_credit_risk.png)
+![Credit Amount by Risk](outputs/plots/02_credit_amount.png)
+![Risk by Checking Status](outputs/plots/04_checking_status.png)
+
+## Files Included
+- `reports/credit_risk_analysis.Rmd` - Complete analysis report
+- `outputs/plots/` - All visualizations
+- `outputs/key_findings_summary.txt` - Executive summary
+- `scripts/` - Analysis scripts
+
+## How to Reproduce
+1. Open `credit_risk_analysis.Rmd` in RStudio
+2. Click "Knit" to generate HTML report
+3. View visualizations in `outputs/plots/`
+
+## Skills Demonstrated
+- R programming & data analysis
+- Data visualization with ggplot2
+- Business intelligence reporting
+- Statistical analysis
+- R Markdown report generation
+'
+
+writeLines(portfolio_readme, "PORTFOLIO_SUMMARY.md")
+cat("Portfolio summary created: PORTFOLIO_SUMMARY.md\n")
+
+
+

@@ -1,0 +1,49 @@
+GERMAN CREDIT RISK ANALYSIS - KEY FINDINGS
+Generated:  2025-12-05 15:27:56.673402 
+=============================================
+
+=============================================
+GERMAN CREDIT DATA - KEY FINDINGS SUMMARY
+=============================================
+
+📊 DATASET OVERVIEW:
+   • Total applicants: 1000 
+   • Variables: 22 
+   • Good credit: 300 ( 30 %)
+   • Bad credit: 700 ( 70 %)
+
+💰 CREDIT AMOUNT FINDINGS:
+   • Bad credit average: 2985 DM
+   • Good credit average: 3938 DM
+   • Difference: -953 DM
+   • Insight: Bad risks request -24.2 % larger loans on average
+
+🏦 TOP RISK FACTORS:
+   1. Checking Account Status:
+      • A14 : 88.3 % bad credit
+      • A13 : 77.8 % bad credit
+      • A12 : 61 % bad credit
+      • A11 : 50.7 % bad credit
+
+   2. Savings Level:
+      • A64 : 87.5 % bad credit
+      • A63 : 82.5 % bad credit
+      • A65 : 82.5 % bad credit
+      • A62 : 67 % bad credit
+      • A61 : 64 % bad credit
+
+👤 APPLICANT DEMOGRAPHICS:
+   • Average age: 35.5 years
+   • Age range: 19 - 75 years
+   • Average loan duration: 20.9 months
+
+🎯 RECOMMENDATIONS:
+   1. Scrutinize applicants with no checking account (highest risk)
+   2. Review large loan requests (>5000 DM) carefully
+   3. Consider savings level as key risk indicator
+   4. Implement tiered approval based on credit history
+
+=============================================
+SUMMARY COMPLETE - READY FOR REPORT
+=============================================
+
